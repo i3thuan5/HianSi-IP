@@ -1,0 +1,68 @@
+---
+name: CI
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tox:
+    name: ${{ matrix.toxenv }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        toxenv:
+          - yamllint
+          - pymarkdown
+          - flake8
+          - shellcheck
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --upgrade pip setuptools tox
+      - run: tox -e ${{ matrix.toxenv }}
+
+  gherkin-lint:
+    name: Check Gherkin format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts gherkin-lint
+      - run: npx --no-install gherkin-lint features/
+
+  behave:
+    name: Behave
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --upgrade pip setuptools tox
+      - name: Check nginx config
+        run: >-
+          docker run --rm
+          -v "$PWD/nginx:/etc/nginx/conf.d:ro"
+          nginx:1-alpine nginx -t
+      - name: Start nginx
+        run: >-
+          docker run -d -p 8080:80
+          -v "$PWD/nginx:/etc/nginx/conf.d:ro"
+          -v "$PWD/html:/usr/share/nginx/html:ro"
+          nginx:1-alpine
+      - name: Wait for nginx
+        run: >-
+          curl -sS -o /dev/null --retry 10 --retry-delay 1
+          --retry-all-errors http://localhost:8080/
+      - run: tox -e behave
