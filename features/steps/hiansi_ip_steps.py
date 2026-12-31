@@ -97,6 +97,11 @@ def step_cache(context, 值):
     assert context.headers['Cache-Control'] == 值, context.headers
 
 
+@then('robots 設定是 "{值}"')
+def step_robots(context, 值):
+    assert f'<meta name="robots" content="{值}">' in context.html
+
+
 @then('有 "{字}" button')
 def step_button(context, 字):
     頁 = 網頁(context.html)

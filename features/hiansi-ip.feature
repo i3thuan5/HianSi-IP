@@ -15,6 +15,10 @@ Scenario: 瀏覽器袂使快取，無會看著舊ê IP
   When 使用者開頭頁
   Then Cache-Control 是 "no-store"
 
+Scenario: 搜尋引擎袂使收錄
+  When 使用者開頭頁
+  Then robots 設定是 "noindex, nofollow"
+
 Scenario: 複製 button kan-na 複製 IP
   Given nginx-proxy 傳來ê X-Forwarded-For 是 "168.95.1.1"
   When 使用者開頭頁
