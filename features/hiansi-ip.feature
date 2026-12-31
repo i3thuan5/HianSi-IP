@@ -4,12 +4,12 @@ Scenario: 顯示 nginx-proxy 看著ê IP
   Given nginx-proxy 傳來ê X-Forwarded-For 是 "168.95.1.1"
   When 使用者開頭頁
   Then 標題是 "意傳科技 IP 查詢服務"
-  And 內容是 "你ê IP是168.95.1.1，請kā IP傳hōo意傳科技ê人員。"
+  And 內容是 "你ê IP是168.95.1.1請kā IP傳hōo意傳科技ê人員。"
 
 Scenario: 使用者家己寫假 IP，猶原顯示 nginx-proxy 看著ê IP
   Given nginx-proxy 傳來ê X-Forwarded-For 是 "198.51.100.7, 168.95.1.1"
   When 使用者開頭頁
-  Then 內容是 "你ê IP是168.95.1.1，請kā IP傳hōo意傳科技ê人員。"
+  Then 內容是 "你ê IP是168.95.1.1請kā IP傳hōo意傳科技ê人員。"
 
 Scenario: 瀏覽器袂使快取，無會看著舊ê IP
   When 使用者開頭頁
