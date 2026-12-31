@@ -1,42 +1,51 @@
-# PangBoo
+# HianSi-IP
 
-專案開發枋模
+意傳科技 IP 查詢服務：<https://ip.ithuan.tw>
 
-## 建立 Python virtual environment
+使用者拍開網頁，就看會著家己ê對外 IP，通傳hōo意傳科技ê人員設定防火牆。
+
+- Kan-na 用 nginx，無後端程式、無資料庫。
+- IP 是 nginx 用 SSI 寫入去`html/index.html`。
+- 服務khǹg tī [ZuGi](https://github.com/i3thuan5/ZuGi)（nginx-proxy）後壁，kah 仝主機ê其他服務看著ê IP 相仝。
+
+## Tsiūnn-suànn
+
+1. DNS 加一筆`ip.ithuan.tw` ê A 記錄，指到有 ZuGi ê主機。毋通加 AAAA，若無會顯示 IPv6，kah 其他服務看著ê無仝。
+2. 等 DNS 生效，才開服務，SSL 憑證才簽會過。
+
+      ```bash
+      docker compose up -d
+      ```
+
+3. 開 <https://ip.ithuan.tw>，檢查：
+   - IP 是家己ê對外 IP，毋是`172.`抑是`192.168.`開頭。
+   - Tshi̍h「Kā IP khok--lo̍h-lâi」，貼出來kan-na有 IP。
+
+欲換網域名，tī`.env`設定`VIRTUAL_HOST`。
+
+改`nginx/default.conf`了後，愛重新載入設定：
 
 ```bash
-python -m venv venv
+docker compose exec nginx nginx -t
+docker compose exec nginx nginx -s reload
 ```
 
-## 載入 Python virtual environment
+## 試驗
 
-Ta̍k-kái攏ài開，才來開發。
+先開 nginx：
 
 ```bash
-source venv/bin/activate
+docker run --rm -p 8080:80 \
+  -v "$PWD/nginx:/etc/nginx/conf.d:ro" \
+  -v "$PWD/html:/usr/share/nginx/html:ro" \
+  nginx:1-alpine
 ```
 
-## 安裝tox
-
-tox是tī本機走test用--ê。
+閣走 behave：
 
 ```bash
 pip install tox
+tox -e behave
 ```
 
-## 更新套件版本
-
-`requirements.in`是記專案有直接用ê第三方套件。`requirements.txt`是管kui專案全部第三方套件koh對應版本，保證開發、CI試驗、上線版本一致。
-
-1. 請先 `pip install pip-tools` tàu [pip-tools](https://github.com/jazzband/pip-tools) 自動管理套件版本。
-2. 手動更新`requirements.in`。
-3. 揀一款指令自動更新套件版本。
-
-      ```bash
-      # 有必要--ê才更新
-      pip-compile
-      # 盡量更新
-      pip-compile --upgrade
-      ```
-
-4. 檢查`requirements.txt`更新狀態。
+服務若毋是tī`http://localhost:8080`，用`HIANSI_IP_URL`設定網址。

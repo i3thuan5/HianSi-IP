@@ -1,0 +1,23 @@
+---
+services:
+  nginx:
+    image: nginx:1-alpine
+    volumes:
+      - "./nginx:/etc/nginx/conf.d:ro"
+      - "./html:/usr/share/nginx/html:ro"
+    networks:
+      - nginx-bridge
+    environment:
+      VIRTUAL_HOST: ${VIRTUAL_HOST:-ip.ithuan.tw}
+      ACME_HOST: ${VIRTUAL_HOST:-ip.ithuan.tw}
+      ACME_EMAIL: "ithuan@ithuan.tw"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "10"
+    restart: always
+
+networks:
+  nginx-bridge:
+    external: true
