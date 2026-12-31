@@ -19,7 +19,7 @@
 
 3. 開 <https://ip.ithuan.tw>，檢查：
    - IP 是家己ê對外 IP，毋是`172.`抑是`192.168.`開頭。
-   - Tshi̍h「複製 IP」，貼出來kan-na有 IP。
+   - Tshi̍h「Kā IP khok--lo̍h-lâi」，貼出來kan-na有 IP。
 
 欲換網域名，tī`.env`設定`VIRTUAL_HOST`。
 

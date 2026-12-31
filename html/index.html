@@ -84,8 +84,8 @@
   <main>
     <h1 lang="zh-Hant">意傳科技 IP 查詢服務</h1>
     <p>你ê IP是<span class="ip"><strong id="ip"><!--# echo var="remote_addr" --></strong>，</span>請kā IP傳hōo意傳科技ê人員。</p>
-    <button type="button" id="copy" lang="zh-Hant" hidden>複製 IP</button>
-    <p id="kiatko" role="status" lang="zh-Hant"></p>
+    <button type="button" id="copy" hidden>Kā IP khok--lo̍h-lâi</button>
+    <p id="kiatko" role="status"></p>
   </main>
   <script>
     (function () {
@@ -94,11 +94,13 @@
       var kiatko = document.getElementById('kiatko');
 
       function singkong() {
-        kiatko.textContent = '✓ 已經複製';
+        kiatko.lang = 'nan-Hant';
+        kiatko.textContent = '✓ Khok 好--ah';
       }
 
       function sitpai() {
         window.getSelection().selectAllChildren(ip);
+        kiatko.lang = 'zh-Hant';
         kiatko.textContent = '無法自動複製，請按 Ctrl+C';
       }
 
