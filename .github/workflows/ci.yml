@@ -23,8 +23,8 @@ jobs:
           - flake8
           - shellcheck
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - run: pip install --upgrade pip setuptools tox
@@ -34,8 +34,8 @@ jobs:
     name: Check Gherkin format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
       - run: npm install --no-save --ignore-scripts gherkin-lint
@@ -45,8 +45,8 @@ jobs:
     name: Behave
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - run: pip install --upgrade pip setuptools tox
